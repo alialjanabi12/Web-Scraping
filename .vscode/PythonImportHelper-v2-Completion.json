@@ -1,0 +1,376 @@
+[
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "argparse",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "argparse",
+        "description": "argparse",
+        "detail": "argparse",
+        "documentation": {}
+    },
+    {
+        "label": "pformat",
+        "importPath": "pprint",
+        "description": "pprint",
+        "isExtraImport": true,
+        "detail": "pprint",
+        "documentation": {}
+    },
+    {
+        "label": "jmespath",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "jmespath",
+        "description": "jmespath",
+        "detail": "jmespath",
+        "documentation": {}
+    },
+    {
+        "label": "exceptions",
+        "importPath": "jmespath",
+        "description": "jmespath",
+        "isExtraImport": true,
+        "detail": "jmespath",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "requests",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "requests",
+        "description": "requests",
+        "detail": "requests",
+        "documentation": {}
+    },
+    {
+        "label": "selectorlib",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "selectorlib",
+        "description": "selectorlib",
+        "detail": "selectorlib",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "streamlit",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "streamlit",
+        "description": "streamlit",
+        "detail": "streamlit",
+        "documentation": {}
+    },
+    {
+        "label": "plotly.express",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "plotly.express",
+        "description": "plotly.express",
+        "detail": "plotly.express",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "sendEmail",
+        "importPath": "send_email",
+        "description": "send_email",
+        "isExtraImport": true,
+        "detail": "send_email",
+        "documentation": {}
+    },
+    {
+        "label": "time",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "time",
+        "description": "time",
+        "detail": "time",
+        "documentation": {}
+    },
+    {
+        "label": "sqlite3",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sqlite3",
+        "description": "sqlite3",
+        "detail": "sqlite3",
+        "documentation": {}
+    },
+    {
+        "label": "smtplib,",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "smtplib.",
+        "description": "smtplib.",
+        "detail": "smtplib.",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": ".venv.Scripts.jp",
+        "description": ".venv.Scripts.jp",
+        "peekOfCode": "def main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument('expression')\n    parser.add_argument('-f', '--filename',\n                        help=('The filename containing the input data.  '\n                              'If a filename is not given then data is '\n                              'read from stdin.'))\n    parser.add_argument('--ast', action='store_true',\n                        help=('Pretty print the AST, do not search the data.'))\n    args = parser.parse_args()",
+        "detail": ".venv.Scripts.jp",
+        "documentation": {}
+    },
+    {
+        "label": "scrape",
+        "kind": 2,
+        "importPath": "bonus.main",
+        "description": "bonus.main",
+        "peekOfCode": "def scrape(url):\n    response = requests.get(url=url, headers=HEADERS)\n    return response.text\n# This function extracts the tour information from the HTML source\ndef extract(source):\n    extractor = selectorlib.Extractor.from_yaml_file(\"bonus/extract.yaml\")\n    return extractor.extract(source)[\"temp\"]\n# This function saves new tour data to a file\ndef store(extracted, currentDate):\n    file_exists = os.path.exists(FILE_PATH)",
+        "detail": "bonus.main",
+        "documentation": {}
+    },
+    {
+        "label": "extract",
+        "kind": 2,
+        "importPath": "bonus.main",
+        "description": "bonus.main",
+        "peekOfCode": "def extract(source):\n    extractor = selectorlib.Extractor.from_yaml_file(\"bonus/extract.yaml\")\n    return extractor.extract(source)[\"temp\"]\n# This function saves new tour data to a file\ndef store(extracted, currentDate):\n    file_exists = os.path.exists(FILE_PATH)\n    with open(FILE_PATH, \"a\") as f:\n        if not file_exists or os.stat(FILE_PATH).st_size == 0:\n            f.write(\"date,temperature\\n\")\n        f.write(f\"{currentDate},{extracted}\\n\")",
+        "detail": "bonus.main",
+        "documentation": {}
+    },
+    {
+        "label": "store",
+        "kind": 2,
+        "importPath": "bonus.main",
+        "description": "bonus.main",
+        "peekOfCode": "def store(extracted, currentDate):\n    file_exists = os.path.exists(FILE_PATH)\n    with open(FILE_PATH, \"a\") as f:\n        if not file_exists or os.stat(FILE_PATH).st_size == 0:\n            f.write(\"date,temperature\\n\")\n        f.write(f\"{currentDate},{extracted}\\n\")\n# |> ------ Main ------\nst.title(\"Temperature Monitor\")\nscraped = scrape(URL) # Get the HTML source\nextracted = extract(scraped) # Extract the temperature",
+        "detail": "bonus.main",
+        "documentation": {}
+    },
+    {
+        "label": "URL",
+        "kind": 5,
+        "importPath": "bonus.main",
+        "description": "bonus.main",
+        "peekOfCode": "URL = \"https://programmer100.pythonanywhere.com/\"\nHEADERS = {\n    \"User-Agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.95 Safari/537.36\"\n}\nFILE_PATH = \"bonus/temps.txt\"\n# |> ------ Functions ------\n# This function downloads the HTML content of the webpage\ndef scrape(url):\n    response = requests.get(url=url, headers=HEADERS)\n    return response.text",
+        "detail": "bonus.main",
+        "documentation": {}
+    },
+    {
+        "label": "HEADERS",
+        "kind": 5,
+        "importPath": "bonus.main",
+        "description": "bonus.main",
+        "peekOfCode": "HEADERS = {\n    \"User-Agent\": \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.95 Safari/537.36\"\n}\nFILE_PATH = \"bonus/temps.txt\"\n# |> ------ Functions ------\n# This function downloads the HTML content of the webpage\ndef scrape(url):\n    response = requests.get(url=url, headers=HEADERS)\n    return response.text\n# This function extracts the tour information from the HTML source",
+        "detail": "bonus.main",
+        "documentation": {}
+    },
+    {
+        "label": "FILE_PATH",
+        "kind": 5,
+        "importPath": "bonus.main",
+        "description": "bonus.main",
+        "peekOfCode": "FILE_PATH = \"bonus/temps.txt\"\n# |> ------ Functions ------\n# This function downloads the HTML content of the webpage\ndef scrape(url):\n    response = requests.get(url=url, headers=HEADERS)\n    return response.text\n# This function extracts the tour information from the HTML source\ndef extract(source):\n    extractor = selectorlib.Extractor.from_yaml_file(\"bonus/extract.yaml\")\n    return extractor.extract(source)[\"temp\"]",
+        "detail": "bonus.main",
+        "documentation": {}
+    },
+    {
+        "label": "scraped",
+        "kind": 5,
+        "importPath": "bonus.main",
+        "description": "bonus.main",
+        "peekOfCode": "scraped = scrape(URL) # Get the HTML source\nextracted = extract(scraped) # Extract the temperature\ncurrentDate = datetime.now().strftime(\"%Y-%m-%d-%H-%M-%S\")\n# store only when you click the button \nif st.button(\"Fetch & Store\"):\n    store(extracted, currentDate)\ndf = pd.read_csv(FILE_PATH)\nfigure = px.line(\n    df,\n    x=\"date\",",
+        "detail": "bonus.main",
+        "documentation": {}
+    },
+    {
+        "label": "extracted",
+        "kind": 5,
+        "importPath": "bonus.main",
+        "description": "bonus.main",
+        "peekOfCode": "extracted = extract(scraped) # Extract the temperature\ncurrentDate = datetime.now().strftime(\"%Y-%m-%d-%H-%M-%S\")\n# store only when you click the button \nif st.button(\"Fetch & Store\"):\n    store(extracted, currentDate)\ndf = pd.read_csv(FILE_PATH)\nfigure = px.line(\n    df,\n    x=\"date\",\n    y=\"temperature\",",
+        "detail": "bonus.main",
+        "documentation": {}
+    },
+    {
+        "label": "currentDate",
+        "kind": 5,
+        "importPath": "bonus.main",
+        "description": "bonus.main",
+        "peekOfCode": "currentDate = datetime.now().strftime(\"%Y-%m-%d-%H-%M-%S\")\n# store only when you click the button \nif st.button(\"Fetch & Store\"):\n    store(extracted, currentDate)\ndf = pd.read_csv(FILE_PATH)\nfigure = px.line(\n    df,\n    x=\"date\",\n    y=\"temperature\",\n    labels={\"date\": \"Date\", \"temperature\": \"Temperature\"},",
+        "detail": "bonus.main",
+        "documentation": {}
+    },
+    {
+        "label": "df",
+        "kind": 5,
+        "importPath": "bonus.main",
+        "description": "bonus.main",
+        "peekOfCode": "df = pd.read_csv(FILE_PATH)\nfigure = px.line(\n    df,\n    x=\"date\",\n    y=\"temperature\",\n    labels={\"date\": \"Date\", \"temperature\": \"Temperature\"},\n    title=\"Temperature Over Time\",\n)\nst.plotly_chart(figure)",
+        "detail": "bonus.main",
+        "documentation": {}
+    },
+    {
+        "label": "figure",
+        "kind": 5,
+        "importPath": "bonus.main",
+        "description": "bonus.main",
+        "peekOfCode": "figure = px.line(\n    df,\n    x=\"date\",\n    y=\"temperature\",\n    labels={\"date\": \"Date\", \"temperature\": \"Temperature\"},\n    title=\"Temperature Over Time\",\n)\nst.plotly_chart(figure)",
+        "detail": "bonus.main",
+        "documentation": {}
+    },
+    {
+        "label": "scrape",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def scrape(url):\n    response = requests.get(url, headers=HEADERS)\n    return response.text\n# Extract tour information from the HTML source\ndef extract(source):\n    extractor = selectorlib.Extractor.from_yaml_file(\"extract.yaml\")\n    return extractor.extract(source)[\"tours\"]\n# Save new tour data into the database\ndef store(extracted):\n    row = extracted.split(\",\")",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "extract",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def extract(source):\n    extractor = selectorlib.Extractor.from_yaml_file(\"extract.yaml\")\n    return extractor.extract(source)[\"tours\"]\n# Save new tour data into the database\ndef store(extracted):\n    row = extracted.split(\",\")\n    row = [item.strip() for item in row]\n    cursor = CONNECTION.cursor()\n    cursor.execute(\"INSERT INTO events VALUES (?, ?, ?)\", row)\n    CONNECTION.commit()",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "store",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def store(extracted):\n    row = extracted.split(\",\")\n    row = [item.strip() for item in row]\n    cursor = CONNECTION.cursor()\n    cursor.execute(\"INSERT INTO events VALUES (?, ?, ?)\", row)\n    CONNECTION.commit()\n# Check if the tour already exists in the database\ndef read(extracted):\n    row = extracted.split(\",\")\n    row = [item.strip() for item in row]",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "read",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def read(extracted):\n    row = extracted.split(\",\")\n    row = [item.strip() for item in row]\n    band, city, date = row\n    cursor = CONNECTION.cursor()\n    cursor.execute(\n        \"SELECT * FROM events WHERE band=? AND city=? AND date=?\",\n        (band, city, date),\n    )\n    rows = cursor.fetchall()",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "URL",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "URL = \"https://programmer100.pythonanywhere.com/tours/\"\n# Headers make the request look like it comes from a real browser\nHEADERS = {\n    \"User-Agent\": (\n        \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) \"\n        \"AppleWebKit/537.36 (KHTML, like Gecko) \"\n        \"Chrome/39.0.2171.95 Safari/537.36\"\n    )\n}\n# Connect to the SQLite database",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "HEADERS",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "HEADERS = {\n    \"User-Agent\": (\n        \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_10_1) \"\n        \"AppleWebKit/537.36 (KHTML, like Gecko) \"\n        \"Chrome/39.0.2171.95 Safari/537.36\"\n    )\n}\n# Connect to the SQLite database\nCONNECTION = sqlite3.connect(\"data.db\")\n# Download the HTML content from the website",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "CONNECTION",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "CONNECTION = sqlite3.connect(\"data.db\")\n# Download the HTML content from the website\ndef scrape(url):\n    response = requests.get(url, headers=HEADERS)\n    return response.text\n# Extract tour information from the HTML source\ndef extract(source):\n    extractor = selectorlib.Extractor.from_yaml_file(\"extract.yaml\")\n    return extractor.extract(source)[\"tours\"]\n# Save new tour data into the database",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "connection",
+        "kind": 5,
+        "importPath": "previewSql",
+        "description": "previewSql",
+        "peekOfCode": "connection = sqlite3.connect(\"data.db\")\n# object which can execute sql queries\ncursor = connection.cursor()\n# |> QUERY DATA BASED A CONDITION\ncursor.execute(\"SELECT * FROM events WHERE date ='2088.10.15'\")\nrows = cursor.fetchall()\nprint(rows)\n# |> QUERY CERTAIN COLUMNS BASED A CONDITION\ncursor.execute(\"SELECT band,date FROM events WHERE date ='2088.10.15'\")\nrows = cursor.fetchall()",
+        "detail": "previewSql",
+        "documentation": {}
+    },
+    {
+        "label": "cursor",
+        "kind": 5,
+        "importPath": "previewSql",
+        "description": "previewSql",
+        "peekOfCode": "cursor = connection.cursor()\n# |> QUERY DATA BASED A CONDITION\ncursor.execute(\"SELECT * FROM events WHERE date ='2088.10.15'\")\nrows = cursor.fetchall()\nprint(rows)\n# |> QUERY CERTAIN COLUMNS BASED A CONDITION\ncursor.execute(\"SELECT band,date FROM events WHERE date ='2088.10.15'\")\nrows = cursor.fetchall()\nprint(rows)\n# |> QUERY ALL DATA",
+        "detail": "previewSql",
+        "documentation": {}
+    },
+    {
+        "label": "rows",
+        "kind": 5,
+        "importPath": "previewSql",
+        "description": "previewSql",
+        "peekOfCode": "rows = cursor.fetchall()\nprint(rows)\n# |> QUERY CERTAIN COLUMNS BASED A CONDITION\ncursor.execute(\"SELECT band,date FROM events WHERE date ='2088.10.15'\")\nrows = cursor.fetchall()\nprint(rows)\n# |> QUERY ALL DATA\ncursor.execute(\"SELECT * FROM events\")\nrows = cursor.fetchall()\nprint(rows)",
+        "detail": "previewSql",
+        "documentation": {}
+    },
+    {
+        "label": "rows",
+        "kind": 5,
+        "importPath": "previewSql",
+        "description": "previewSql",
+        "peekOfCode": "rows = cursor.fetchall()\nprint(rows)\n# |> QUERY ALL DATA\ncursor.execute(\"SELECT * FROM events\")\nrows = cursor.fetchall()\nprint(rows)\n# |> INSERTING NEW ROWS\n# new_rows = [(\"Cats\", \"Cats City\", \"2088.10.16\"), (\"Dogs\", \"Dogs City\", \"2088.10.17\")]\n# cursor.executemany(\"INSERT INTO events VALUES(?,?,?)\", new_rows)\n# connection.commit()",
+        "detail": "previewSql",
+        "documentation": {}
+    },
+    {
+        "label": "rows",
+        "kind": 5,
+        "importPath": "previewSql",
+        "description": "previewSql",
+        "peekOfCode": "rows = cursor.fetchall()\nprint(rows)\n# |> INSERTING NEW ROWS\n# new_rows = [(\"Cats\", \"Cats City\", \"2088.10.16\"), (\"Dogs\", \"Dogs City\", \"2088.10.17\")]\n# cursor.executemany(\"INSERT INTO events VALUES(?,?,?)\", new_rows)\n# connection.commit()",
+        "detail": "previewSql",
+        "documentation": {}
+    },
+    {
+        "label": "sendEmail",
+        "kind": 2,
+        "importPath": "send_email",
+        "description": "send_email",
+        "peekOfCode": "def sendEmail(message):\n    print(\"email is being sent\")\n    host = \"smtp.gmail.com\"\n    port = 465\n    username = \"sender_email\"\n    password = \"sender_email_password\"\n    receiver = \"receiver_email\"\n    context = ssl.create_default_context()\n    with smtplib.SMTP_SSL(host, port, context=context) as server:\n        server.login(username, password)",
+        "detail": "send_email",
+        "documentation": {}
+    }
+]

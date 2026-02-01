@@ -1,0 +1,7 @@
+bonus/
+previewsql.py
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-journal
